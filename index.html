@@ -1,15 +1,40 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-<meta name="theme-color" content="#000000" />
-<link rel="icon" href="favicon.svg" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<link rel="manifest" href="manifest.webmanifest" />
-<title>DragTak</title>
-  <script type="module" crossorigin src="/dragtak-app/assets/index-DgVkDw4Y.js"></script>
-  <link rel="stylesheet" crossorigin href="/dragtak-app/assets/index-BMO5NW4H.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DragTak · appli remplacée</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px 24px; box-sizing: border-box; text-align: center; }
+  img { width: 180px; max-width: 60vw; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .08em; }
+  p { margin: 0; max-width: 460px; line-height: 1.5; color: #d6d0c4; }
+  a.b { display: inline-block; min-height: 56px; line-height: 56px; padding: 0 28px; border-radius: 12px; background: #C8B48A; color: #000; font-weight: 800; letter-spacing: .06em; text-decoration: none; }
+  small { color: #8a857c; }
+</style>
 </head>
-<body><div id="root"></div></body>
+<body>
+<main>
+  <img src="dragtak-logo-blanc.svg" alt="DragTak">
+  <h1>CETTE APPLI EST REMPLACÉE</h1>
+  <p>La première version de DragTak n'est plus en service. Utilisez <b>DragTak V2</b> : entrez avec l'indicatif et le code remis par votre chef.</p>
+  <a class="b" href="https://console.dragtak.fr/#/terrain">OUVRIR DRAGTAK V2</a>
+  <small id="etat">Nettoyage de cet appareil…</small>
+</main>
+<script>
+// Retrait de la V1 (décision du chef 17/12/2026) : on efface tout ce que l'ancienne appli a laissé sur l'appareil
+// (service worker, caches de l'appli et des cartes, données locales), sans rien envoyer nulle part.
+(async () => {
+  try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister() } catch (e) {}
+  try { for (const k of await caches.keys()) await caches.delete(k) } catch (e) {}
+  try { localStorage.clear() } catch (e) {}
+  try { sessionStorage.clear() } catch (e) {}
+  try { const L = (await indexedDB.databases?.()) || []; for (const d of L) if (d.name) indexedDB.deleteDatabase(d.name) } catch (e) {}
+  document.getElementById('etat').textContent = 'Les données de l\u2019ancienne appli ont été effacées de cet appareil.'
+})()
+</script>
+</body>
 </html>
